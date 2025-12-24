@@ -1,0 +1,47 @@
+import random
+def guess_number(level):
+    print("به بازی حدس عدد خوش آمدید!")
+    print("شما باید عدد صحیح را حدس بزنید.")
+
+    if level == "easy":
+        low = 1
+        high = 100
+        num = 7
+    elif level == "medium":
+        low = 1
+        high = 100
+        num = 5
+    elif level == "hard":
+        low = 1
+        high = 100
+        num = 3
+    secret_number = random.randint(low, high)
+    for attempt in range(1, num + 1):
+        print(f"\nتلاش {attempt} از {num}:")
+        guess = int(input(f"عدد را بین {low} و {high} حدس بزنید: "))
+
+        if guess > secret_number:
+            print("عدد بزرگتر است.")
+        elif guess < secret_number:
+            print("عدد کوچکتر است.")
+        else:
+            print(f"تبریک! شما عدد صحیح را حدس زدید: {secret_number}")
+            break
+    else:
+        print(f"متاسفیم، شما به اتمام دفعات تلاش رسیدید. عدد صحیح {secret_number} بود.")
+
+    play_again = input("آیا می‌خواهید دوباره بازی کنید؟ (yes/no): ").lower()
+    if play_again == "بله" or play_again == "yes":
+        level = input("سطح بازی را انتخاب کنید (easy، medium، hard): ").lower()
+        while level not in ["easy", "medium", "hard"]:
+            print("سطح نامعتبر! لطفاً دوباره انتخاب کنید.")
+            level = input("سطح بازی را انتخاب کنید (easy، medium، hard): ").lower()
+        guess_number(level)
+    else:
+        print("با تشکر از شما برای شرکت در بازی!")
+level = input("سطح بازی را انتخاب کنید (easy، medium، hard): ").lower()
+while level not in ["easy", "medium", "hard"]:
+    print("سطح نامعتبر! لطفاً دوباره انتخاب کنید.")
+    level = input("سطح بازی را انتخاب کنید (easy، medium، hard): ").lower()
+
+guess_number(level)

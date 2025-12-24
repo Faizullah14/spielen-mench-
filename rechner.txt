@@ -1,0 +1,26 @@
+while True:
+    user = input(" entekhab konid (y/n)? ")
+    if user == "y":
+        print("calc 5+3 = 8")
+        break
+    elif user == "n":
+        try :
+            num1 = (input("number1 :"))
+            num2 = (input("number2 :"))
+            choice = input("+,-,*,/ :")
+            print("-----------------------")
+            if choice == "+" :
+                print(f"{num1} + {num2} = {int(num1) + int(num2)}")
+            elif choice == "-" :
+                print(f"{num1} - {num2} = {int(num1) - int(num2)}")
+            elif choice == "*" :
+                print(f"{num1} * {num2} = {int(num1) * int(num2)}")
+            elif choice == "/" :
+                print(f"{num1} / {num2} = {int(num1) / int(num2)}")    
+            else :
+                print("invalid")
+                break
+        except ValueError:
+            print("Invalid number input, please enter valid integers.")       
+    else : 
+        break

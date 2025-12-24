@@ -1,0 +1,16 @@
+import random
+
+lists = [[] for _ in range(5)]
+for _ in range(15):
+    num = random.randint(50, 200)
+    lists[random.randint(0, 4)].append(num)
+max_sum = float('-inf')
+max_list = None
+for i, lst in enumerate(lists, 1):
+    lst_sum = sum(lst)
+    print(f"لیست {i}: {lst}, مجموع: {lst_sum}")
+    if lst_sum > max_sum:
+        max_sum = lst_sum
+        max_list = lst
+
+print(f"\nلیست با بیشترین مجموع: {max_list}")

@@ -1,0 +1,20 @@
+ def calculate_bmi():
+
+    weight = float(input("لطفاً وزن خود را (کیلوگرم) وارد کنید: "))
+    
+    height = float(input("لطفاً قد خود را (متر) وارد کنید: "))
+    
+    bmi = weight / (height ** 2)
+    
+    print(f"شاخص توده بدنی شما: {bmi:.2f}")
+ 
+    if bmi < 18.5:
+        print("وضعیت: کمبود وزن")
+    elif 18.5 <= bmi < 24.5:
+        print("وضعیت: وزن سلامت")
+    elif 25 <= bmi < 29.9:
+        print("وضعیت: اضافه وزن")
+    else:
+        print("وضعیت: چاقی")
+ 
+calculate_bmi() 

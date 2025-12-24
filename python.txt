@@ -1,0 +1,47 @@
+import random
+def roll_dice():
+    return random.randint(1, 6)
+def mein():
+    play1_score = 0
+    play2_score = 0
+    current_play = 1
+    print("بازی منچ دونفره آغاز شد!")
+    print("هر بازیکن به ترتیب یکبار تاس می‌اندازد تا اولین نفر 6 بیاورد و وارد بازی شود.")
+    while True:
+        input(f"نوبت بازیکن {current_play} است. با تایید Enter تاس را بریزید.")
+        dice_result = roll_dice()
+        print(f"بازیکن {current_play} عدد {dice_result} را بیاورد.")
+        if dice_result == 6:
+            print(f"بازیکن {current_play} وارد بازی شد.")
+            break
+        current_play = 1 if current_play == 2 else 2
+    while True:
+        input(f"نوبت بازیکن {current_play} است. با تایید Enter تاس را بریزید.")
+        dice_result = roll_dice()
+        print(f"بازیکن {current_play} عدد {dice_result} را اورد.")
+        if current_play == 1:
+            play1_score += dice_result
+        else:
+            play2_score += dice_result
+        print(f"امتیاز بازیکن 1: {play1_score}")
+        print(f"امتیاز بازیکن 2: {play2_score}")
+        if play1_score >= 25:
+            print("بازیکن 1 برنده شد!")
+            break
+        elif play2_score >= 25:
+            print("بازیکن 2 برنده شد!")
+            break
+        current_play = 1 if current_play == 2 else 2
+    while True:
+        answer = input("می‌خواهید بازی را ادامه دهید؟ (yes/no): ").strip().lower()
+        if answer == "yse" or answer == "yes":
+            mein()  # شروع مجدد بازی
+            break
+        elif answer == "no" or answer == "no":
+            print("بازی پایان یافت!")
+            break
+        else:
+            print("لطفاً یکی از گزینه‌های معتبر را وارد کنید.")
+if name == "main":
+    mein()
+بازی منچ
